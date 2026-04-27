@@ -1,0 +1,75 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    
+    "configurations": [
+        {
+            // 
+            "name": "env_smac",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": [
+                "--config=a2r_smac",
+                "--env-config=sc2",
+                "with",
+                "batch_size_run = 2",
+                "use_tensorboard=False",
+                "save_model=False",
+                "env_args.map_name=4m_vs_3m",
+                "evaluate=True",
+                "checkpoint_path='/home/waq/robust_marl/results/belief_smpe/models/smpe_seed18_4m_vs_3m_2026-02-15 10:36:11.558939/'"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+          {
+            // 
+            "name": "env_mpe",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": [
+                "--config=smpe_mpe",
+                "--env-config=gymma",
+                "with",
+                "env_args.time_limit=50",
+                "env_args.key=mpe:SimpleSpread-v0",
+                "env_args.num_agents=4",
+                "use_tensorboard=False",
+                "save_model=False",
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            // 
+            "name": "belief_rewards_smac",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "args": [
+                "--config=smpe_smac",
+                "--env-config=sc2",
+                "with",
+                "batch_size_run = 2",
+                "use_tensorboard=False",
+                "save_model=False",
+                "env_args.map_name=4m_vs_3m",
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+    ]
+}

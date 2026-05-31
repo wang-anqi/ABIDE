@@ -883,7 +883,6 @@ if __name__ == '__main__':
         os.environ["CUDA_VISIBLE_DEVICES"] = gpu_ids
         print(f"Running on GPUs: {gpu_ids}")
     else:
-        # 默认使用GPU 1（保留原逻辑，仅修改提示文案）
         os.environ["CUDA_VISIBLE_DEVICES"] = "1"
         print("No GPU specified, defaulting to GPU 1.")
     
@@ -938,7 +937,7 @@ if __name__ == '__main__':
     # 针对mpe游戏，补充num_agents层级（保留原逻辑）
     if config_dict['game'] == 'mpe':
         num_agents =  env_config['env_args']['num_agents']
-        file_obs_path = os.path.join(file_obs_path, f"Eval/num_agent_{num_agents}" )
+        file_obs_path = os.path.join(file_obs_path, f"Add/num_agent_{num_agents}" )
 
     ex.observers.append(FileStorageObserver.create(file_obs_path))
     # ex.observers.append(MongoObserver())

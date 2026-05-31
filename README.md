@@ -1,202 +1,90 @@
-命令的执行
-```python
- python3 main.py --config=smpe_competitive --env-config=gymma with env_args.key="mpe:SimpleAdversary-v0" env_args.time_limit=25
- python3 main.py --config=smpe_mpe --env-config=gymma with env_args.key="mpe:SimpleAdversary-v0" env_args.time_limit=25
+<!--             
+<style>
+  .texttt {
+    font-family: Consolas;
+    font-size: 1em;
+    color: teal;
+    letter-spacing: 0;
+  }
+</style> -->
 
-nohup  python3 main.py --config=smpe_mpe --env-config=gymma with env_args.key="mpe:SimpleAdversary-v0" env_args.time_limit=25 > train.log 2>&1 &
+<h1 align="center">
+  <span style="color: teal; font-family: Consolas;"></span> Bayesian Belief and State Modeling for Robust Multi-Agent Reinforcement Learning
+</h1>
 
-
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=100 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=5
-
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3 seed=2
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=25 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=8 seed=6
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4 seed=2
-
-
-
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=8 seed=28
-
-nohup  python3 main.py --config=smpe_lbf --env-config=gymma with env_args.time_limit=50 env_args.key="Foraging-5s-12x12-4p-3f-coop-v2" > train.log 2>&1 &
+<div align="center">
+  <b>BSMR</b>: Bayesian Belief and Robust State Modeling for Byzantine-Resilient Cooperative MARL
+</div>
 
 
-python3 main.py --config=smpe_lbf --env-config=gymma with env_args.time_limit=50 env_args.key="Foraging-12x12-4p-3f-coop-v2"
 
 
-python3 main.py --config=maa2c --env-config=gymma with env_args.time_limit=50 env_args.key="lbforaging:Foraging-8x8-2p-3f-v2"
+
+
+### Abstract
+
+> Existing robust MARL remains vulnerable to deceptive Byzantine attacks because many defense mechanisms lack explicit intention-cognitive capability. Minimax defense treats neighboring agents in an intention-agnostic manner and often produces overly conservative policies that degrade cooperation, whereas passive Bayesian inference updates posterior beliefs only after sufficient abnormal evidence has been observed. Under staged camouflage, insufficient discriminative evidence leads to delayed intention recognition, which further allows malicious injections to poison latent representations and impair cooperative decision-making. To address this limitation, we propose ABIDE, an Active Bayesian Intention-Cognitive Defense and Exploration framework. The key idea of ABIDE is to preserve Bayesian inference as the formal reasoning mechanism while interpreting latent Byzantine types as hidden cooperative or adversarial intentions. Formulated as an SBAR-Dec-POMDP, ABIDE jointly optimizes intention belief inference, active evidence acquisition, representation filtering, and cooperative policy learning. On the exploration side, an intrinsic reward based on belief entropy reduction encourages agents to actively probe intention-ambiguous neighbors and acquire discriminative evidence during camouflage phases, thereby alleviating cognitive belief lag. On the defense side, an intention-aware belief-gated variational filter isolates malicious injections at the perceptual source and prevents cognitive representation poisoning, while preserving useful cooperative information under benign conditions. Theoretical analyses show that ABIDE guides agents toward an ex interim Robust Markov Perfect Bayesian Equilibrium. A convergence proof under robust Harsanyi-Bellman iteration further provides guarantees for stable learning and secure cooperation in adversarial environments.
+
+
+### Overview
+
+This repository contains the implementation of **ABIDE**, an active Bayesian intention-cognitive framework for robust cooperative multi-agent reinforcement learning under Byzantine attacks.
+
+Existing robust MARL methods often suffer from two key limitations:
+
+1. **Intention-agnostic defense**  
+   Minimax or worst-case defenses may treat all neighbors as potentially adversarial, resulting in overly conservative policies.
+
+2. **Passive belief inference**  
+   Bayesian belief-based methods usually update beliefs only after sufficient abnormal evidence appears, which leads to delayed detection under staged or camouflage attacks.
+
+ABIDE addresses these issues by modeling latent Byzantine types as hidden cooperative or adversarial intentions. Each agent maintains posterior intention beliefs over its neighbors, actively acquires discriminative evidence when beliefs are uncertain, filters suspicious information at the representation level, and learns robust cooperative policies end to end.
+
+---
+### Baselines
+
+The paper compares ABIDE with both standard cooperative MARL methods and robust MARL methods.
+
+- Cooperative MARL Baselines：QMIX、MAPPO、SMPE² 和 A2PO；
+- Robust MARL Baselines：EIR-MAPPO 和 ROMANCE；
+
+### Environments
+
+BSMR is evaluated on cooperative MARL benchmarks with Byzantine disturbance:
+
+**SMAC**  和  **MPE** 
+
+### SMAC command line
+
+```bash
+python3 main.py --config=abide_smac --env-config=sc2 with  seed=3
 ```
-# use_belief_intrinsic
-python3 main.py --config=smpe_smac --env-config=sc2 with   name="add_belief_intrinstic" seed=31
-
-
-python3 main.py --config=smpe_mpe --env-config=gymma with  env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4 seed=3 name="add_belief_intrinstic"
-
-python3 main.py --config=smpe_mpe --env-config=gymma with  env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=5 name="add_belief_intrinstic"  seed=3
-
-
-
-
-
-## 消融
-```
-python3 main.py --config=smpe_smac --env-config=sc2 with seed=27 disable_belief=True name="Ablation_NoBelief"
-python3 main.py --config=smpe_smac --env-config=sc2 with use_w_critic=False name="Ablation_NoDualCritic" seed=39
-python3 main.py --config=smpe_smac --env-config=sc2 with use_belief_in_filter=False name="Ablation_NoBelief_in_filter" seed=39
-
-
-
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4  name="Ablation_NoDualCritic" seed=2 
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4  name="Ablation_NoBelief" seed=2 
-python3 main.py --config=smpe_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4  name="belief_smpe" seed=2 
-```
-
-
-
-## 纯evaluate；
-
-### 4m_vs_3m
-
-```
-<!-- attack : policy_adv -->
-
-python main.py --config=a2r_smac --env-config=sc2 with name="policy_adv_saber" evaluate=True use_tta=True disable_belief=False checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_4m_vs_3m_2026-03-02 16:19:41.956021/"  seed=7 
-
-# SABER no_vae_tta_add_instrinc_smpe  attack：random
-
-python main.py --config=a2r_smac --env-config=sc2 with name="no_vae_tta_instrinc_smpe" seed=7 evaluate=True use_tta=True disable_belief=False checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_4m_vs_3m_2026-03-02 16:19:41.956021/" 
-
-# SABER tta_add_instrinc_smpe  attack：random
-
-python main.py --config=a2r_smac --env-config=sc2 with name="tta_instrinc_smpe" seed=7 evaluate=True use_tta=True disable_belief=False checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_4m_vs_3m_2026-03-02 16:19:41.956021/" 
-
-<!-- TVSM -->
-/home/waq/robust_marl/results/belief_smpe/models/smpe_seed9_4m_vs_3m_2026-02-08 21:27:56.130732/
-<!-- TVSM - policy_adv  -->
-python main.py --config=a2r_smac --env-config=sc2 with name="policy_adv_DBCF" test_attack_start_ratio=0 test_attack_type="policy_adv" test_total_steps=8000    evaluate=True use_tta=False disable_belief=False  use_belief_in_filter=True  use_am_filter=True checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed9_4m_vs_3m_2026-02-08 21:27:56.130732/" seed=7
-<!-- TVSM - 00D  -->
-python main.py --config=a2r_smac --env-config=sc2 with name="OOD_DBCF" test_attack_start_ratio=0 test_attack_type="random"   evaluate=True use_tta=False disable_belief=False  use_belief_in_filter=True  use_am_filter=True checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed9_4m_vs_3m_2026-02-08 21:27:56.130732/" seed=7
-
-
-<!-- TVSM-ASM -->
-python main.py --config=a2r_smac --env-config=sc2 with name="TVSM-ASM"  evaluate=True use_tta=False disable_belief=False use_belief_in_filter=True  checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_4m_vs_3m_2026-03-02 16:19:41.956021/"   seed=5
-
-
-# tta_smpe
-python main.py --config=a2r_smac --env-config=sc2 with name="no_vae_tta_smpe" seed=17 evaluate=True  use_tta=True disable_belief=False checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed9_4m_vs_3m_2026-02-08 21:27:56.130732/"
-
-
-# BSM belief_smpe
-python main.py --config=a2r_smac --env-config=sc2 with name="b_smpe_bsm" seed=5 evaluate=True use_tta=False  disable_belief=False checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed9_4m_vs_3m_2026-02-08 21:27:56.130732/"
-
-
-
-# smpe2
-python main.py --config=a2r_smac --env-config=sc2 with name="smpe2" seed=3 evaluate=True use_tta=False disable_belief=True checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/Ablation_NoBelief_seed27_4m_vs_3m_2026-02-15 10:30:29.492678/"
-
-# smpe2 
-python main.py --config=a2r_smac --env-config=sc2 with name="attack_smpe2" seed=3 evaluate=True checkpoint_path=" /home/waq/robust_marl/results/belief_smpe/models/smpe_seed18_4m_vs_3m_2026-02-15 10:36:11.558939/"
-
-<!-- policy_adv -->
-python main.py --config=a2r_smac --env-config=sc2 with name="policy_adv_attack_smpe2"  evaluate=True use_tta=False test_attack_start_ratio=0.4  test_attack_type="policy_adv"  checkpoint_path=" /home/waq/robust_marl/results/belief_smpe/models/smpe_seed18_4m_vs_3m_2026-02-15 10:36:11.558939/" seed=3
-
-# smpe2 
-python main.py --config=a2r_smac --env-config=sc2  with name="smpe2" evaluate=True use_tta=False disable_belief=True seed=79 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/Ablation_NoBelief_seed7_4m_vs_3m_2026-02-15 10:31:46.928839/"
-
-```
-
-
-# 7m_vs_6m
-```
-<!-- policy_adv TVSM -->
-python main.py --config=a2r_smac --env-config=sc2 with name="policy_adv_TVSM" evaluate=True test_attack_start_ratio=0  test_attack_type="policy_adv" use_tta=False use_am_filter=True disable_belief=False use_belief_in_filter=True   checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_7m_vs_6m_2026-03-03 12:07:51.528046/" seed=53 
-
-
-<!-- dect-TVSM -->
-python main.py --config=a2r_smac --env-config=sc2 with name="dect_TVSM" evaluate=True test_attack_start_ratio=0.4 use_tta=False use_am_filter=True disable_belief=False use_belief_in_filter=True   checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_7m_vs_6m_2026-03-03 12:07:51.528046/" seed=53 
-
-<!-- TVSM-ASM -->
-python main.py --config=a2r_smac --env-config=sc2 with name="TVSM-ASM" evaluate=True use_tta=False disable_belief=False use_belief_in_filter=True   checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_7m_vs_6m_2026-03-03 12:07:51.528046/" seed=53 
-
-<!-- SABER -->
-
-<!-- policy_adv_SABER -->
-python main.py --config=a2r_smac --env-config=sc2 with name="policy_adv_SABER" evaluate=True use_tta=True   use_am_filter=True disable_belief=False use_belief_in_filter=True  test_attack_start_ratio=0  test_attack_type="policy_adv"   checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_7m_vs_6m_2026-03-03 12:07:51.528046/" seed=53 
-
-
-python main.py --config=a2r_smac --env-config=sc2 with name="SABER" evaluate=True use_tta=True disable_belief=False use_belief_in_filter=True   checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed13_7m_vs_6m_2026-03-03 12:07:51.528046/" seed=53 
-
-python main.py --config=a2r_smac --env-config=sc2 with name="SABER" evaluate=True use_tta=True disable_belief=False use_belief_in_filter=False   checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/add_belief_intrinstic_seed3_7m_vs_6m_2026-03-04 12:16:57.432603/" seed=53 
-
-
-python main.py --config=a2r_smac --env-config=sc2 with name="no_vae_tta_smpe" seed=17 evaluate=True use_tta=True checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed27_7m_vs_6m_2026-02-01 19:26:25.967846/"
-
-python main.py --config=a2r_smac --env-config=sc2 with name="b_smpe" seed=3 evaluate=True use_tta=False checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed27_7m_vs_6m_2026-02-01 19:26:25.967846/"
-
-# smpe2
-<!-- policy_adv_smpe2 -->
-python main.py --config=a2r_smac --env-config=sc2 with name="policy_adv_smpe2" evaluate=True use_tta=False use_am_filter=True disable_belief=False use_belief_in_filter=True test_total_steps=6000  test_attack_start_ratio=0  test_attack_type="policy_adv"   checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed13_7m_vs_6m_2026-02-19 09:35:22.667358/" seed=2
-
-python main.py --config=a2r_smac --env-config=sc2 with name="smpe2" evaluate=True use_tta=False disable_belief=True seed=53 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed13_7m_vs_6m_2026-02-19 09:35:22.667358/"
-
-```
-
-
-
-
-
-
-# mpe 
-```
-
-<!-- nums= 4 saber  -->
-<!-- /home/waq/robust_marl/results/a2r_smpe/models/smpe_seed2_mpe:SimpleSpread-v0_2026-03-05 17:30:17.815421/ -->
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0"  name="saber"  evaluate=True use_tta=True disable_belief=False seed=9  checkpoint_path="/home/waq/robust_marl/results/a2r_smpe/models/smpe_seed2_mpe:SimpleSpread-v0_2026-03-05 17:30:17.815421/"
-
-
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3  name="b_smpe"  evaluate=True use_tta=False disable_belief=False seed=9  checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/belief_smpe2_3_seed5_mpe:SimpleSpread-v0_2026-02-21 16:34:41.041067/"
-
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3  name="tta_belief"  evaluate=True use_tta=True disable_belief=False seed=12 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/belief_smpe2_3_seed5_mpe:SimpleSpread-v0_2026-02-21 16:34:41.041067/"
-
-
-
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3  name="smpe2"  evaluate=True use_tta=False disable_belief=True seed=23  checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe2_nums_3_seed7_mpe:SimpleSpread-v0_2026-02-19 23:01:19.219378/"
-
-# nums = 4  bsmpe
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4  name="b_smpe"  evaluate=True use_tta=False seed=3  checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed27_mpe:SimpleSpread-v0_2026-01-28 12:50:36.798953/"
-
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4  name="tta_belief"  evaluate=True use_tta=True  disable_belief=False seed=12 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed5_mpe:SimpleSpread-v0_2026-01-26 13:42:13.636516/"
-
-export PYTHONPATH=/home/waq/robust_marl/B_SMPE_Pro/A2R_SMPE/src:$PYTHONPATH
-python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=50 env_args.key="mpe:SimpleSpread-v0"   name="tta_belief"  evaluate=True use_tta=True seed=12 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/smpe_seed16_mpe:SimpleSpread-v0_2026-02-06 11:11:10.546042/"
-
-
-# nums = 5
-# python3 main.py --config=a2r_mpe --env-config=gymma with env_args.time_limit=49 env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=5  name="tta_belief"  evaluate=True use_tta=True disable_belief=False seed=12 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/belief_smpe2_5_seed15_mpe:SimpleSpread-v0_2026-02-20 10:22:51.672554/"
-
-<!-- no_tta_belief -->
-python3 main.py --config=a2r_mpe --env-config=gymma with   env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=5  name="no_tta_belief"  evaluate=True use_tta=False disable_belief=False seed=12 checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/belief_smpe2_5_seed15_mpe:SimpleSpread-v0_2026-02-20 10:22:51.672554/"
-
-<!-- add_vae -->
-python3 main.py --config=a2r_mpe --env-config=gymma with   env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=5  name="add_vae_belief"  evaluate=True use_tta=True disable_belief=False checkpoint_path="/home/waq/robust_marl/results/belief_smpe/models/belief_smpe2_5_seed15_mpe:SimpleSpread-v0_2026-02-20 10:22:51.672554/"  seed=12 
-
-
-
-```
-
 
  
-# SABER
-python3 main.py --config=smpe_mpe --env-config=gymma with  env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=4    name="saber_nums_4" seed=2 
-
-python3 main.py --config=smpe_mpe --env-config=gymma with  env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3    name="saber_nums_3"    seed=2 
-
-<!-- belief_count_intrinsic -->
-python3 main.py --config=smpe_mpe --env-config=gymma with  env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=5    name="belief_count_intrinsic_nums_5"    seed=2  
-
-python3 main.py --config=smpe_mpe --env-config=gymma with  env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3    name="belief_count_intrinsic_nums_3"    seed=2  
-
-python3 main.py --config=smpe_smac --env-config=sc2 with  name="belief_count_intrinsic_smac" seed=27
 
 
+### MPE command line
 
-- beilief_filter分支的目标：改完VAE和Filter的实现
-- beilief_smpe_version_one分支的目标：在有比较好的代码下，继续跑完lbf 和 rware环境
+```bash
+python3 main.py --config=abide_mpe --env-config=gymma with env_args.key="mpe:SimpleSpread-v0" env_args.num_agents=3  name="abide" seed=2 
+```
+
+
+> Note: Please adjust the environment keys, attack settings, and config file names according to the released code structure of this repository.
+
+### Main Results
+
+ABIDE achieves strong robustness and stable learning under Byzantine interference.
+
+1. SMAC
+- ABIDE obtains higher final win rates and more stable convergence than QMIX, MAPPO, SMPE², A2PO, EIR-MAPPO, and ROMANCE.
+
+- The advantage becomes more evident as task difficulty and intention uncertainty increase.
+
+2. MPE
+
+On simple_spread with 3, 4, 5, and 8 agents, ABIDE achieves stronger final returns and better scalability than competing methods under Byzantine disturbance.
+
+ 
+
+ 

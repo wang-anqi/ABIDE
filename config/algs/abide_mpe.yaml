@@ -21,7 +21,7 @@ adapt_adversary: False     # 是否自适应地选择对抗者
 
 
 buffer_size: 500
-batch_size_run: 25
+batch_size_run: 50
 batch_size: 64
 # buffer_cpu_only: False
 test_nepisode: 10
